@@ -9,10 +9,10 @@
   <meta property="og:title" content="OpenVoxel · Open-Vocabulary 3D Scene Understanding">
   <meta property="og:description" content="From a language query to a group of voxels. Explore four scenes from the CVPR 2026 OpenVoxel release.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://peterjohnsonhuang.github.io/openvoxel-pages/media/release/ramen-match.jpg">
+  <meta property="og:image" content="https://peterjohnsonhuang.github.io/openvoxel-pages/media/release/hero-orbit-poster.jpg">
   <link rel="canonical" href="https://peterjohnsonhuang.github.io/openvoxel-pages/">
-  <link rel="stylesheet" href="./static/css/project.css">
-  <script defer src="./static/js/project.js"></script>
+  <link rel="stylesheet" href="./static/css/project.css?v=2">
+  <script defer src="./static/js/project.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,20 +23,22 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="paper-title">
       <div class="paper-info">
-        <p class="venue"><span aria-hidden="true"></span>CVPR 2026</p>
         <h1 id="paper-title">Open<span>Voxel</span></h1>
-        <p class="paper-title">Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding</p>
-        <div class="authors"><a href="https://scholar.google.com/citations?user=mzr_nekAAAAJ&amp;hl=en">Sheng-Yu Huang<sup>1,2</sup></a><a href="https://jaesung-choe.github.io/">Jaesung Choe<sup>2</sup></a><a href="https://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang<sup>1,2</sup></a><a href="https://sunset1995.github.io/">Cheng Sun<sup>2</sup></a></div>
+        <p class="paper-title">Training-Free Grouping and Captioning Voxels for <span class="keep">Open-Vocabulary</span> <span class="keep">3D Scene Understanding</span></p>
+        <div class="authors"><span class="author-pair"><a href="https://scholar.google.com/citations?user=mzr_nekAAAAJ&amp;hl=en">Sheng-Yu Huang<sup>1,2</sup></a><a href="https://jaesung-choe.github.io/">Jaesung Choe<sup>2</sup></a></span><span class="author-pair"><a href="https://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang<sup>1,2</sup></a><a href="https://sunset1995.github.io/">Cheng Sun<sup>2</sup></a></span></div>
         <p class="affiliations"><span><sup>1</sup> National Taiwan University</span><span><sup>2</sup> NVIDIA</span></p>
+        <p class="venue">CVPR 2026</p>
         <div class="paper-links"><a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_OpenVoxel_Training-Free_Grouping_and_Captioning_Voxels_for_Open-Vocabulary_3D_Scene_CVPR_2026_paper.html">Read paper <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/NVlabs/OpenVoxel">Code <span aria-hidden="true">↗</span></a><a class="plain-link" href="https://arxiv.org/abs/2601.09575">arXiv <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="feature" aria-labelledby="hero-query">
-        <div class="feature-images">
-          <img src="./media/release/ramen-rgb.jpg" alt="Ramen tabletop rendered from its reconstructed voxel field." width="988" height="731">
-          <img class="feature-match" src="./media/release/ramen-match.jpg" alt="The retrieved voxels are highlighted in the same camera view." width="988" height="731" fetchpriority="high">
-          <fieldset class="mode"><legend class="sr">Featured scene display</legend><label><input type="radio" name="view" value="rgb">RGB</label><label><input type="radio" name="view" value="match" checked>Prediction</label></fieldset>
+        <div class="orbit-view">
+          <video id="hero-orbit" width="988" height="732" muted loop playsinline controls preload="none" poster="./media/release/hero-orbit-poster.jpg" aria-label="Camera orbit around the Ramen reconstruction. The left region shows voxel groups, and the right highlights the retrieved seaweed from the same moving camera.">
+            <source src="./media/release/hero-orbit.mp4" type="video/mp4">
+            <a href="./media/release/hero-orbit.mp4">Watch the 3D camera orbit</a>
+          </video>
+          <div class="orbit-labels" aria-hidden="true"><span>3D voxel groups</span><span>Retrieved voxels</span></div>
         </div>
-        <figcaption><span class="meta"><b class="signal" aria-hidden="true"></b>Ramen <span aria-hidden="true">/</span> Query</span><p id="hero-query">“Long, dark green seaweed flakes placed against the side of the bowl.”</p></figcaption>
+        <figcaption><span class="meta">Ramen · 3D camera orbit</span><p id="hero-query">“Long, dark green seaweed flakes placed against the side of the bowl.”</p></figcaption>
       </figure>
     </section>
     <section id="demos" class="demos band" aria-labelledby="demo-title"><div class="wrap">
@@ -89,7 +91,7 @@
       <p class="table-note">227 queries across four scenes. Macro mIoU (%) weights scenes equally and reports mean ± population standard deviation across five seeds. Grouping parameters were tuned on these scenes. Empty predictions are included.</p>
       <a class="text-link" href="https://github.com/NVlabs/OpenVoxel/tree/64537773be16ad1593de873801ecbe0d9fcbe047#five-seed-comparison">Reproduction commands <span aria-hidden="true">↗</span></a>
     </div></section>
-    <section id="BibTeX" class="citation wrap band" aria-labelledby="cite-title"><div><p class="eyebrow">CVPR 2026</p><h2 id="cite-title">Cite OpenVoxel</h2></div><div class="cite-card"><div class="cite-bar"><span>BibTeX</span><button id="copy" type="button" hidden>Copy citation</button><span id="copy-status" class="sr" role="status"></span></div><pre><code id="bibtex">@inproceedings{huang2026openvoxel,
+    <section id="BibTeX" class="citation wrap band" aria-labelledby="cite-title"><div><h2 id="cite-title">Cite OpenVoxel</h2></div><div class="cite-card"><div class="cite-bar"><span>BibTeX</span><button id="copy" type="button" hidden>Copy citation</button><span id="copy-status" class="sr" role="status"></span></div><pre><code id="bibtex">@inproceedings{huang2026openvoxel,
   title={OpenVoxel: Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding},
   author={Huang, Sheng-Yu and Choe, Jaesung and Wang, Yu-Chiang Frank and Sun, Cheng},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},

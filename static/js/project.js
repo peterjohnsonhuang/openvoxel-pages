@@ -1,7 +1,21 @@
 'use strict';
 
+const orbit = document.getElementById('hero-orbit');
 const demo = document.getElementById('demo-player');
 const method = document.getElementById('method-player');
+// Let the browser show the multi-view poster until the hero enters the viewport.
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!motion.matches && !navigator.connection?.saveData) {
+  const startOrbit = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    startOrbit.disconnect();
+    if (!motion.matches && demo.paused && method.paused) {
+      orbit.play().catch(() => { /* The user can start the native player. */ });
+    }
+  });
+  startOrbit.observe(orbit);
+}
+motion.addEventListener('change', () => { if (motion.matches) orbit.pause(); });
 const scenes = [...document.querySelectorAll('.scene')];
 const chapters = document.querySelector('.chapters');
 chapters.hidden = false;
@@ -32,8 +46,11 @@ chapters.addEventListener('click', event => {
   demo.currentTime = Number(button.dataset.start);
   demo.play().catch(() => {});
 });
-for (const [player, other] of [[demo, method], [method, demo]]) {
-  player.addEventListener('play', () => other.pause());
+const players = [orbit, demo, method];
+for (const player of players) {
+  player.addEventListener('play', () => {
+    for (const other of players) if (other !== player) other.pause();
+  });
 }
 
 const copy = document.getElementById('copy');

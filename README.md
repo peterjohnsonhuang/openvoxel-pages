@@ -14,3 +14,5 @@ python scripts/render_query_flythrough.py assets/openvoxel-query-shots-v2.json \
 ```
 
 The method film uses the same run’s Ramen geometry, voxel groups, captions and retrieved IDs. Independently retraining the reconstruction can change the outputs.
+
+The homepage orbit follows the Ramen seaweed query through a 107° arc. Both sides use the same moving camera. The left shows the voxel groups and the right highlights the retrieved voxels. The still poster shows two viewpoints 85° apart.
