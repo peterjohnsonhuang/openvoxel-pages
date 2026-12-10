@@ -1,519 +1,101 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="OpenVoxel: Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding">
-  <meta name="keywords" content="3D instance segmentation, 3D grouping, 3D Referring segmentation, 3D scene understanding">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenVoxel</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <style>
-    /* OPTION B: native CSS fix */
-    .bal-container-small {
-      aspect-ratio: 1008 / 566;
-      height: auto !important;
-    }
-  </style>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <script src="./static/js/script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-    };
-  </script>
-  <!-- 2) Load MathJax -->
-  <script
-    async
-    id="MathJax-script"
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-  </script>
-
-  
-
-
-
+  <meta name="theme-color" content="#f7f7f1">
+  <title>OpenVoxel · Open-Vocabulary 3D Scene Understanding</title>
+  <meta name="description" content="Explore how OpenVoxel groups and captions voxels to find objects in 3D scenes. Watch the CVPR 2026 method walkthrough and browse four Ref-LERF scenes rendered with the release code.">
+  <meta property="og:title" content="OpenVoxel · Open-Vocabulary 3D Scene Understanding">
+  <meta property="og:description" content="From a language query to a group of voxels. Explore four scenes from the CVPR 2026 OpenVoxel release.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://peterjohnsonhuang.github.io/openvoxel-pages/media/release/ramen-match.jpg">
+  <link rel="canonical" href="https://peterjohnsonhuang.github.io/openvoxel-pages/">
+  <link rel="stylesheet" href="./static/css/project.css">
+  <script defer src="./static/js/project.js"></script>
 </head>
-
-<body>
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"><span style="color: #76b900 ;font-weight: bolder;">OpenVoxel</span> : Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=mzr_nekAAAAJ&hl=zh-TW">Sheng-Yu Huang</a><sup>1,2</sup>,</span>
-              <span class="author-block">
-                <a href="https://jaesung-choe.github.io/">Jaesung Choe</a><sup>2</sup>,</span>
-              <span class="author-block">
-                <a href="https://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang</a><sup>1,2</sup></span>
-              <span class="author-block">
-                <a href="https://sunset1995.github.io/">Cheng Sun</a><sup>2</sup>,</span>
-          </div>
-
-          <!-- affiliations -->
-          <div class="subtitle is-size-5">
-            <sup>1</sup> National Taiwan University &nbsp;
-            <sup>2</sup> Nvidia
-          </div>
-
-          <!-- vendor -->
-          <div class="subtitle is-size-5">
-            CVPR 2026
-          </div>
-
-          <!-- TODO: update paper and video link once upload -->
-          <div class="column has-text-centered">
-            <!-- <div class="publication-links"> -->
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_OpenVoxel_Training-Free_Grouping_and_Captioning_Voxels_for_Open-Vocabulary_3D_Scene_CVPR_2026_paper.html"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>CVPR page</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <!-- <a href="https://github.com/peterjohnsonhuang/3dgic" -->
-                <a href="https://peterjohnsonhuang.github.io/openvoxel-pages/"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code (coming soon)</span>
-                </a>
-              </span>
-              <!-- arXiv Link. -->
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2601.09575"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-            </div>
-
-            <!-- <div class="subtitle is-size-5">
-            </div>
-            <div class="container is-max-desktop">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-four-fifths">
-                  <div class="content has-text-justified">
-                    <strong>Updates</strong>
-                    <ul>
-                      <li><strong>Mar 18, 2025.</strong> Revise literature review. Support depthanythingv2 relative depth loss and mast3r metric depth loss for a better geometry.</li>
-                      <li><strong>Mar 8, 2025.</strong> Support ScanNet++ dataset. Check official <a href="https://kaldir.vc.in.tum.de/scannetpp/benchmark/nvs">benchmark</a> for our results on the 3rd-party hidden set evaluation over 50 indoor scenes. Our <a href="https://github.com/NVlabs/svraster/blob/main/articles/scannetpp_dataset.md">short report</a> may be helpful if you want to work on scannet or indoor environement.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div> -->
-
-        </div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="wrap nav-row">
+    <a href="#top" class="brand"><span class="voxel" aria-hidden="true"><i></i></span>OpenVoxel</a>
+    <nav aria-label="Sections"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#BibTeX">Cite</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="paper-title">
+      <div class="paper-info">
+        <p class="venue"><span aria-hidden="true"></span>CVPR 2026</p>
+        <h1 id="paper-title">Open<span>Voxel</span></h1>
+        <p class="paper-title">Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding</p>
+        <div class="authors"><a href="https://scholar.google.com/citations?user=mzr_nekAAAAJ&amp;hl=en">Sheng-Yu Huang<sup>1,2</sup></a><a href="https://jaesung-choe.github.io/">Jaesung Choe<sup>2</sup></a><a href="https://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang<sup>1,2</sup></a><a href="https://sunset1995.github.io/">Cheng Sun<sup>2</sup></a></div>
+        <p class="affiliations"><span><sup>1</sup> National Taiwan University</span><span><sup>2</sup> NVIDIA</span></p>
+        <div class="paper-links"><a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_OpenVoxel_Training-Free_Grouping_and_Captioning_Voxels_for_Open-Vocabulary_3D_Scene_CVPR_2026_paper.html">Read paper <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/NVlabs/OpenVoxel">Code <span aria-hidden="true">↗</span></a><a class="plain-link" href="https://arxiv.org/abs/2601.09575">arXiv <span aria-hidden="true">↗</span></a></div>
       </div>
-    </div>
-    </div>
-    </div>
-    </div>
-  </section>
-
-
-  <!-- <section class="hero is-light is-small">
-    <div class="hero-body">
-      <div class="container">
-        <div id="results-carousel" class=" carousel results-carousel">
-          <div class="item">
-            <video autoplay controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_bicycle.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_flowers.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_Courthouse.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_Barn.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_kitchen.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_stump.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video controls muted loop playsinline height="100%">
-              <source src="./videos/fly_through_bonsai.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
+      <figure class="feature" aria-labelledby="hero-query">
+        <div class="feature-images">
+          <img src="./media/release/ramen-rgb.jpg" alt="Ramen tabletop rendered from its reconstructed voxel field." width="988" height="731">
+          <img class="feature-match" src="./media/release/ramen-match.jpg" alt="The retrieved voxels are highlighted in the same camera view." width="988" height="731" fetchpriority="high">
+          <fieldset class="mode"><legend class="sr">Featured scene display</legend><label><input type="radio" name="view" value="rgb">RGB</label><label><input type="radio" name="view" value="match" checked>Prediction</label></fieldset>
         </div>
+        <figcaption><span class="meta"><b class="signal" aria-hidden="true"></b>Ramen <span aria-hidden="true">/</span> Query</span><p id="hero-query">“Long, dark green seaweed flakes placed against the side of the bowl.”</p></figcaption>
+      </figure>
+    </section>
+    <section id="demos" class="demos band" aria-labelledby="demo-title"><div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Ref-LERF</p><h2 id="demo-title">Query flythroughs</h2></div><p>Choose a scene to follow the retrieved voxels as the camera moves. Each clip shows the referring expression alongside its prediction.</p></div>
+      <div class="scene-picker" aria-label="Scene selection">
+        <a class="scene" href="./media/release/ramen.mp4" data-scene="ramen" aria-current="true"><img src="./media/release/ramen-thumb.jpg" alt="" loading="lazy"><span>Ramen</span></a>
+        <a class="scene" href="./media/release/figurines.mp4" data-scene="figurines"><img src="./media/release/figurines-thumb.jpg" alt="" loading="lazy"><span>Figurines</span></a>
+        <a class="scene" href="./media/release/teatime.mp4" data-scene="teatime"><img src="./media/release/teatime-thumb.jpg" alt="" loading="lazy"><span>Teatime</span></a>
+        <a class="scene" href="./media/release/waldo_kitchen.mp4" data-scene="waldo_kitchen"><img src="./media/release/waldo_kitchen-thumb.jpg" alt="" loading="lazy"><span>Waldo Kitchen</span></a>
       </div>
-    </div>
-  </section> -->
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Overview</h2>
-          <div class="content has-text-justified">
-            <p>
-              Given the sparse voxel rasterization (SVR) model
-obtained from multi-view images of a 3D scene, our OpenVoxel is able to produce meaningful groups
-that describe different objects in the scene. Also, by leveraging powerful Vision Language Models (VLMs)
-and Multi-modal Large Language Models (MLLMs), our OpenVoxel successfully build an informative
-scene map by captioning each group, enabling further 3D scene understanding tasks such as open-
-vocabulary segmentation (OVS) or referring expression segmentation (RES). Unlike previous methods,
-our method is training-free and does not introduce embeddings from a CLIP/BERT text encoder. Instead,
-we directly proceed with text-to-text search using MLLMs. Through extensive experiments, our method
-demonstrates superior performance compared to recent studies, particularly in complex referring
-expression segmentation (RES) tasks.
-            </p>
-          </div>
-        </div>
-      </div>
-      <!--/ Abstract. -->
-      <div class="column is-four-fifths"></div>
-      <div class="has-text-centered">
-        <img src="./images/main_fig.png">
-      </div>
-    </div>
-    </div>
-  </section>
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Training-Free Voxel Grouping</h2>
-          <div class="content has-text-justified">
-            <p>
-              Taking the pre-trained voxel model $V_{1:K}$, we initialize the Group Field $\mathcal{F}^0_{1:N}$, Feature weight $W_{1:N}^0$ as empty tensors, and Group Dictionary $G^0$ as empty dictionary. Then start from $\xi_{1}$, we project the SAM masks $M_1$ to 3D voxel and update $\mathcal{F}_{1:N}$, $W_{1:N}$, and $G$. By match and merge masks from the other views repeating this process, the final $\mathcal{F}_{1:N}$, $W_{1:N}$, and $G$ is able to represent the group information of $V_{1:N}$.
-              <!-- Taking $\{I_1, M_1\}$ at view $\xi_1$ as an example reference view, the original background region $I^B_1$ can be first produced. We then project the background region $I^B_2$ from $\xi_2$ to $\xi_1$, updating ${I'}^B_1$ and the associated inpainting mask $M'_1$. By repeating this process across camera views, the final inpainting mask $M'_1$ contains only the regions that are \textit{not} visible at any training camera views. -->
-            </p>
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/grouping.png">
-            </div>
-            
-          </div>
-        </div>
-      </div>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Canonical Captioning for Voxel Groups</h2>
-          <div class="content has-text-justified">
-            <p>
-              Given the group masks rendered of a specific group (taking the green apple as example) from our group field and their corresponding images, we leverage the Describe Anything Model (DAM) to first obtain a detailed caption. Then a Qwen3-VL model is conducted to canonicalize the caption into a fixed form, benefiting further usage.
-              <!-- Although the original object mask $M_1$ can be used to inpaint the occluded regions, it may also include some background regions. This leads to a inpainted background conflicting existing one. In contrast, our mask $M'_1$ is more accurate and can preserve visible background contents. -->
-            </p>
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/caption.png">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section">
-    <div class="container">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">RES Results on Ref-LeRF Dataset</h2>
-          <div class="content has-text-justified">
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/figurines.png">
-            </div>
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/ramen.png">
-            </div>
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/teatime.png">
-            </div>
-            <div style="max-width: 700px; margin: auto;">
-              <img src="./images/kitchen.png">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      
-
-      
-
-      <!-- <div class="columns is-centered">
-        <div class="column is-full-width">
-          <div id="example5" class="bal-container-small">
-            <div class="bal-after">
-              <img src="./images/qualitative/train_ours.png">
-              <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                Ours
-              </div>
-            </div>
-            <div class="bal-before" style="width:96.4968152866242%;">
-              <div class="bal-before-inset" style="width: 512px;">
-                <img src="./images/qualitative/train_3dgs.png">
-                <div class="bal-beforePosition beforeLabel">
-                  3DGS
-                </div>
-              </div>
-            </div>
-            <div class="bal-handle" style="left:96.4968152866242%;">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-        <div class="column">
-          <div class="columns is-centered">
-            <div class="column content">
-              <div id="example6" class="bal-container-small">
-                <div class="bal-after">
-                  <img src="./images/qualitative/truck_ours.png">
-                  <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                    Ours
-                  </div>
-                </div>
-                <div class="bal-before" style="width:62.10191082802548%;">
-                  <div class="bal-before-inset" style="width: 512px;">
-                    <img src="./images/qualitative/truck_3dgs.png">
-                    <div class="bal-beforePosition beforeLabel">
-                      3DGS
-                    </div>
-                  </div>
-                </div>
-                <div class="bal-handle" style="left:62.10191082802548%;">
-                  <span class="handle-left-arrow"></span>
-                  <span class="handle-right-arrow"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-
-    </div>
-  </section>
-
-
-  
-
-  <!-- <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Related work</h2>
-          <div class="content has-text-justified">
-            <p>
-              <strong>Data structure</strong>
-              <ul>
-                <li><a href="https://research.nvidia.com/sites/default/files/pubs/2010-02_Efficient-Sparse-Voxel/laine2010tr1_paper.pdf"><u>Sparse Voxel Octrees</u></a> uses an Octree to manage the sparse voxels. </li>
-                <li><a href="https://www.museth.org/Ken/Publications_files/Museth_TOG13.pdf"><u>VDB</u></a> uses a shallow tree with wide branching factor to manage the sparse volumes. Extensions include <a href="https://www.museth.org/Ken/Publications_files/Museth_SIG14.pdf">OpenVDB</a>, <a href="https://research.nvidia.com/labs/prl/nanovdb/nanovdb2021.pdf">NanoVDB</a>, <a href="https://arxiv.org/pdf/2208.04448">NeuralVDB</a>, and the recent <a href="https://arxiv.org/pdf/2407.01781">fVDB</a></li> 
-                <li><u>Our method</u> does not use any advanced data structure.</li>
-              </ul>
-              We simply store all the non-empty voxels of different size in a 1D array. Our rasterizer ensures everything is correctly ordered when rendering. One limitation is that we do not support efficient search (ie., given a point, find its covering voxel). Future work needs to sort the voxel and implement a binary search for this purpose.
-            </p>
-            <p>
-              <strong>Sparse field</strong>
-              <ul>
-                <li><u>Global-sparse-local-dense</u> strategy allocates a tiny dense 3D grid to each sparse volume. Classical methods like <a href="https://niessnerlab.org/papers/2013/4hashing/niessner2013hashing.pdf">Voxel hasing</a>, <a href="https://arxiv.org/pdf/1604.01093">Bundle fusion</a>, and <a href="https://www.open3d.org/docs/latest/tutorial/t_reconstruction_system/voxel_block_grid.html#voxel-block-grid">Open3D</a> uses this strategy to do sensor fusion.</li>
-                <li><u>Implicit sparse neural field</u> like <a href="https://arxiv.org/pdf/2007.11571">NSVF</a> and <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Takikawa_Neural_Geometric_Level_of_Detail_Real-Time_Rendering_With_Implicit_3D_CVPR_2021_paper.pdf">NGLOD</a> employs MLP network to map the latent feature stored in the Sparse Voxel Octree to the target attributes.</li>
-                <li><u>Our method</u> allocate just a single voxel at leaf nodes with explicit density and color parameters, like <a href="https://arxiv.org/pdf/2112.05131">Plenoxels</a>.</li>
-              </ul>
-            </p>
-            <p>
-              <strong>Scalability</strong>
-              <ul>
-                <li><u>Uniform-level</u> sparse voxels allocates voxel to a given target level. <a href="https://arxiv.org/pdf/2007.11571">NSVF</a>, <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Takikawa_Neural_Geometric_Level_of_Detail_Real-Time_Rendering_With_Implicit_3D_CVPR_2021_paper.pdf">NGLOD</a>, <a href="https://kaolin.readthedocs.io/en/v0.9.1/modules/kaolin.ops.spc.html">SPC</a>, <a href="https://arxiv.org/pdf/2112.05131">Plenoxels</a> follow this design, which encouters scalability issue when using higher grid resolution for better quality.</li>
-                <li><u>Our method</u> allocates voxel on different Octree levels. We only keep the leaf nodes in a 1D array without advanced data structure.</li>
-              </ul>
-              For now, our maximum Octree levels is 16 which implies 65536<sup>3</sup> maximum grid resolution. Extention to more Octree level should be simple. The increase in rendering time should be minor: 3 extra bits to sort per additional level.
-            </p>
-            <p>
-              <strong>Novel scene representations</strong>
-              <p><a href="https://arxiv.org/pdf/2501.16312">LinPrim</a>, <a href="https://arxiv.org/abs/2502.01157">RadiantFoam</a>, <a href="https://arxiv.org/pdf/2502.07754">MeshSplats</a> are recent methods that use very different and cool approach for reconstruction and novel-view synthesis tasks.</p>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-  <!-- <script>
-    new BeforeAfter({
-      id: '#example1'
-    });
-    new BeforeAfter({
-      id: '#example2'
-    });
-    new BeforeAfter({
-      id: '#example3'
-    });
-    new BeforeAfter({
-      id: '#example4'
-    });
-    new BeforeAfter({
-      id: '#example5'
-    });
-    new BeforeAfter({
-      id: '#example6'
-    });
-  </script> -->
-
-  <!-- <p>
-  Visitors: <img src="https://visitor-badge.laobi.icu/badge?page_id=peterjohnsonhuang.3dgic" alt="Visitor badge">
-  </p> -->
-  <div style="width:500px; margin:0 auto; position:relative;">
-    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=djjlGWOp8Lw30vtpNSgfjEaiEYIGUncepgYv5k22j6Q&cl=ffffff&w=a"></script>
-    <!-- <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=SRxvptfg0XsL3iil-9naMUykxdq3tOPJIw7bCBVUaWU&cl=ffffff&w=a"></script> -->
-    <div style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:10; cursor:default;"></div>
-  </div>
-
-  <script>
-    const ar = 566 / 1008;
-    ['#example1','#example2','#example3','#example4'].forEach(id => {
-      new BeforeAfter({ id, ratio: ar });
-    });
-  </script>
-
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre>
-<code>@inproceedings{huang2026openvoxel,
+      <video id="demo-player" class="player" controls playsinline preload="none" poster="./media/release/ramen-poster.jpg" aria-label="Ramen query flythrough"><source src="./media/release/ramen.mp4" type="video/mp4"><track id="demo-captions" kind="captions" src="./media/release/ramen.vtt" srclang="en" label="English queries">Your browser can open the video from the scene links above.</video>
+      <div class="demo-foot"><p id="active-scene" aria-live="polite">Ramen · Query flythrough</p><p>Qwen3-VL-8B-Instruct <span aria-hidden="true">/</span> Seed 9453</p></div>
+      <details class="chapters" hidden><summary>Queries in this clip</summary>
+        <ul data-chapters="ramen">
+          <li><button type="button" data-start="0"><span>0:00</span>An object containing noodles and various toppings on a table with sloping edges.</button></li>
+          <li><button type="button" data-start="4.5"><span>0:04.5</span>Long, dark green seaweed flakes placed against the side of the bowl.</button></li>
+          <li><button type="button" data-start="9"><span>0:09</span>Slender strips of food in the center of the bowl, mixed with toppings</button></li>
+        </ul>
+        <ul data-chapters="figurines" hidden>
+          <li><button type="button" data-start="0"><span>0:00</span>A green object next to a red chair and near a door handle.</button></li>
+          <li><button type="button" data-start="4.5"><span>0:04.5</span>A green object with a smooth, fruit-like surface immediately next to the rubber duck.</button></li>
+          <li><button type="button" data-start="9"><span>0:09</span>A minimalist style toy with natural grooves next to a red apple.</button></li>
+        </ul>
+        <ul data-chapters="teatime" hidden>
+          <li><button type="button" data-start="0"><span>0:00</span>An object placed in the center of a table with writing on its surface and placed vertically.</button></li>
+          <li><button type="button" data-start="4.5"><span>0:04.5</span>A small piece of used paper product in the center of the table.</button></li>
+          <li><button type="button" data-start="9"><span>0:09</span>A doll with its paws on a table with an opaque cup in front of it.</button></li>
+        </ul>
+        <ul data-chapters="waldo_kitchen" hidden>
+          <li><button type="button" data-start="0"><span>0:00</span>Two books with covers resembling recipes sit on a kitchen divider.</button></li>
+          <li><button type="button" data-start="4.5"><span>0:04.5</span>A countertop with a vibrant yellow color provides plenty of space for preparing cooking ingredients.</button></li>
+          <li><button type="button" data-start="9"><span>0:09</span>A dark, round container that sits quietly in the sink with the rest of the dishes.</button></li>
+        </ul>
+      </details>
+      <p class="demo-source">The 12 expressions follow the release’s <a href="https://github.com/NVlabs/OpenVoxel/blob/64537773be16ad1593de873801ecbe0d9fcbe047/assets/openvoxel-query-shots-v2.json">curated shot list</a>. The clips use the fixed 20,000-step reconstructions. Each target mask matches the saved prediction at its query camera. <a href="https://github.com/NVlabs/OpenVoxel/tree/64537773be16ad1593de873801ecbe0d9fcbe047#free-form-query-demo">Run your own query ↗</a></p>
+    </div></section>
+    <section id="method" class="method wrap band" aria-labelledby="method-title">
+      <div class="section-head"><div><p class="eyebrow">Method</p><h2 id="method-title">From pixels to a scene map</h2></div><p>Starting with a reconstructed scene, OpenVoxel links masks across views into 3D groups. A caption and a position give each group an entry that a language model can retrieve.</p></div>
+      <video id="method-player" class="player" controls playsinline preload="none" poster="./media/release/method-poster.jpg" aria-label="OpenVoxel method walkthrough on the Ramen scene"><source src="./media/release/method.mp4" type="video/mp4"><track kind="captions" src="./media/release/method-en.vtt" srclang="en" label="English"><a href="./media/release/method.mp4">Watch the method walkthrough</a></video>
+      <div class="steps"><div><h3>Group across views</h3><p>SAM2 masks from successive cameras vote on voxel identities, building a shared 3D group field.</p></div><div><h3>Describe each group</h3><p>DAM describes a group from several views. Qwen refines the caption for the scene map.</p></div><div><h3>Retrieve and render</h3><p>Given a referring expression, Qwen selects group IDs from the map. Their voxels project back into a mask.</p></div></div>
+      <a class="text-link" href="https://arxiv.org/html/2601.09575v1#S3.F2">Method diagram in the paper <span aria-hidden="true">↗</span></a>
+    </section>
+    <section id="results" class="results band" aria-labelledby="results-title"><div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Release benchmark</p><h2 id="results-title">Ref-LERF results</h2></div><p>Four language models share the same scene reconstructions and voxel groups within each seed. The videos show selected predictions from the default 8B model.</p></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Ref-LERF mIoU table, scroll horizontally on smaller screens"><table><caption class="sr">Release mIoU percentages on Ref-LERF</caption><thead><tr><th scope="col">Language model</th><th scope="col">Macro mIoU ↑</th><th scope="col">Figurines</th><th scope="col">Ramen</th><th scope="col">Teatime</th><th scope="col">Waldo Kitchen</th></tr></thead><tbody>
+      <tr><th scope="row">Qwen3-VL-8B-Instruct</th><td>46.98 ± 1.65</td><td>44.47</td><td>56.13</td><td>53.02</td><td>34.31</td></tr>
+      <tr><th scope="row">Qwen3.5-9B</th><td>44.80 ± 1.09</td><td>45.98</td><td>44.36</td><td>58.27</td><td>30.58</td></tr>
+      <tr class="best"><th scope="row">Qwen3.5-27B</th><td><strong>59.75 ± 1.03</strong></td><td>56.42</td><td>54.70</td><td>76.72</td><td>51.14</td></tr>
+      <tr><th scope="row">Qwen3.5-35B-A3B</th><td>48.80 ± 2.14</td><td>48.11</td><td>55.96</td><td>61.48</td><td>29.63</td></tr></tbody></table></div>
+      <p class="table-note">227 queries across four scenes. Macro mIoU (%) weights scenes equally and reports mean ± population standard deviation across five seeds. Grouping parameters were tuned on these scenes. Empty predictions are included.</p>
+      <a class="text-link" href="https://github.com/NVlabs/OpenVoxel/tree/64537773be16ad1593de873801ecbe0d9fcbe047#five-seed-comparison">Reproduction commands <span aria-hidden="true">↗</span></a>
+    </div></section>
+    <section id="BibTeX" class="citation wrap band" aria-labelledby="cite-title"><div><p class="eyebrow">CVPR 2026</p><h2 id="cite-title">Cite OpenVoxel</h2></div><div class="cite-card"><div class="cite-bar"><span>BibTeX</span><button id="copy" type="button" hidden>Copy citation</button><span id="copy-status" class="sr" role="status"></span></div><pre><code id="bibtex">@inproceedings{huang2026openvoxel,
   title={OpenVoxel: Training-Free Grouping and Captioning Voxels for Open-Vocabulary 3D Scene Understanding},
-  author={Huang, Sheng-Yu and Choe, Jaesung and Wang, Yu-Chiang Frank, and Sun, Cheng},
-  booktitle=Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026,
-}</code>
-      </pre>
-    </div>
-  </section>
-
-
-  <footer class="footer">
-    <div class="container">
-      <div class="content has-text-centered">
-        <!-- <a class="icon-link" href="">
-          <i class="fas fa-file-pdf"></i>
-        </a> -->
-        <!-- <a class="icon-link" href="" class="external-link" disabled>
-          <i class="fab fa-github"></i> -->
-        </a>
-      </div>
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-            <p>
-              We thank the authors of
-              We thank the authors of <a href="https://svraster.github.io/">SVRaster</a> that kindly open sourced the
-              template of this website.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-  <!-- <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // For every bal-container-small on the page…
-      document.querySelectorAll('.bal-container-small')
-        .forEach(container => {
-          const ours     = container.querySelector('.bal-video-ours');
-          const original = container.querySelector('.bal-video-original');
-          let readyCount = 0;
-    
-          // Wait for both to be fully buffered…
-          [ours, original].forEach(video => {
-            video.addEventListener('canplaythrough', () => {
-              if (++readyCount === 2) {
-                // reset to zero and play together
-                ours.currentTime = original.currentTime = 0;
-                Promise.all([ours.play(), original.play()])
-                  .catch(() => {
-                    console.warn('Autoplay prevented; user interaction may be needed.');
-                  });
-              }
-            });
-          });
-    
-          // Optional: lock playback rates
-          ours.playbackRate = original.playbackRate = 1.0;
-        });
-    });
-    </script> -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.bal-container-small').forEach(container => {
-          const ours     = container.querySelector('.bal-video-ours');
-          const original = container.querySelector('.bal-video-original');
-          let readyCount = 0;
-      
-          [ours, original].forEach(v => {
-            v.addEventListener('canplaythrough', () => {
-              if (++readyCount === 2) {
-                ours.currentTime = original.currentTime = 0;
-                Promise.all([ours.play(), original.play()])
-                  .catch(() => {
-                    // on iOS, this usually won't fire because we have autoplay+muted
-                  });
-              }
-            });
-          });
-      
-          // lock playback rates
-          ours.playbackRate = original.playbackRate = 1.0;
-        });
-      });
-      </script>
+  author={Huang, Sheng-Yu and Choe, Jaesung and Wang, Yu-Chiang Frank and Sun, Cheng},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2026}
+}</code></pre></div></section>
+  </main>
+  <footer><div class="wrap"><div><a href="#top" class="brand"><span class="voxel" aria-hidden="true"><i></i></span>OpenVoxel</a><a class="to-top" href="#top">Back to top ↑</a></div><p>Scene captures from <a href="https://www.lerf.io/">LERF</a>. Referring expressions from <a href="https://huggingface.co/datasets/FudanCVL/Ref-Lerf">Ref-LERF</a>. Visualizations rendered with <a href="https://github.com/NVlabs/OpenVoxel/tree/64537773be16ad1593de873801ecbe0d9fcbe047">OpenVoxel 6453777</a>.</p><p>Original site template adapted from <a href="https://svraster.github.io/">SVRaster</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><details class="visitors"><summary>Visitor map</summary><iframe title="OpenVoxel visitor map" loading="lazy" src="./static/visitors.html"></iframe></details></div></footer>
 </body>
-
 </html>
