@@ -15,4 +15,6 @@ python scripts/render_query_flythrough.py assets/openvoxel-query-shots-v2.json \
 
 The method film uses the same run’s Ramen geometry, voxel groups, captions and retrieved IDs. Independently retraining the reconstruction can change the outputs.
 
-The homepage orbit follows the Ramen seaweed query through a 107° arc. Both sides use the same moving camera. The left shows the voxel groups and the right highlights the retrieved voxels. The still poster shows two viewpoints 85° apart.
+The homepage orbit follows the Ramen seaweed query through a 107° arc. Both sides use the same moving camera. The right view highlights the retrieved voxels at their original resolution. The still poster shows two viewpoints 85° apart.
+
+For the left view, we pool visible surface voxels from the release run with [`pooling_to_level(max_level=11)`](https://github.com/NVlabs/OpenVoxel/blob/64537773be16ad1593de873801ecbe0d9fcbe047/src/sparse_voxel_gears/pooling.py#L21). Each display cell takes the most frequently observed group among its voxel hits. We use depth from multiple views to filter out cells that would obscure the reconstructed surface. We then draw the cells as shaded cubes with visible edges, keeping their positions and colors fixed throughout the orbit.
